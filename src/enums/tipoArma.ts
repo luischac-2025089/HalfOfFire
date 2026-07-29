@@ -1,8 +1,12 @@
 export enum TipoArma {
     ESPADA = "Espada",
-    ARCO = "Arco",
-    LANZA = "Lanza",
     HACHA = "Hacha",
+    ARCO = "Arco",
     BASTON = "Bastón",
-    DAGA = "Daga"
+    DAGA = "Daga",
+    LANZA = "Lanza",
+    MARTILLO = "Martillo",
+    VARITA = "Varita",
+    GUADAÑA = "Guadaña",
+    KATANA = "Katana"
 }

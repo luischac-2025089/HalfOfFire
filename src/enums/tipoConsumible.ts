@@ -1,6 +1,13 @@
 export enum TipoConsumible {
-    POCION = "Poción",
-    COMIDA = "Comida",
-    BEBIDA = "Bebida",
-    HERRAMIENTA = "Herramienta"
+
+    POCION = "POCION",
+
+    COMIDA = "COMIDA",
+
+    BEBIDA = "BEBIDA",
+
+    PERGAMINO = "PERGAMINO",
+
+    ELIXIR = "ELIXIR"
+
 }

@@ -1,5 +1,9 @@
 export enum TipoArmadura {
-    LIGERA = "Ligera",
-    MEDIA = "Media",
-    PESADA = "Pesada"
+    PECHERA = "Pechera",
+    TUNICA = "Túnica",
+    ROPA = "Ropa",
+    ESCUDO = "Escudo",
+    CASCO = "Casco",
+    GUANTES = "Guantes",
+    BOTAS = "Botas"
 }
