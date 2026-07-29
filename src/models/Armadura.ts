@@ -1,50 +1,66 @@
 import { Item } from "./Item";
-import { RarezaItem } from "../enums/rarezaItem";
-import { TipoArmadura } from "../enums/tipoArmadura";
 
 export class Armadura extends Item {
 
-    private defensaExtra: number;
-    private tipoArmadura: TipoArmadura;
+    private static readonly DEFENSA_MINIMA: number = 0;
+    private static readonly DEFENSA_MAXIMA: number = 200;
+
+    private idTipoArmadura: number;
+    private defensa: number;
 
     constructor(
+        idItem: number | null,
         nombre: string,
         descripcion: string,
-        rareza: RarezaItem,
+        valorCompra: number,
         valorVenta: number,
-        defensaExtra: number,
-        tipoArmadura: TipoArmadura
+        idTipoArmadura: number,
+        defensa: number
     ) {
+
         super(
+            idItem,
             nombre,
             descripcion,
-            rareza,
+            valorCompra,
             valorVenta
         );
 
-        this.validarDefensaExtra(defensaExtra);
+        this.validarDefensa(defensa);
 
-        this.defensaExtra = defensaExtra;
-        this.tipoArmadura = tipoArmadura;
+        this.idTipoArmadura = idTipoArmadura;
+        this.defensa = defensa;
+
     }
 
-    public getDefensaExtra(): number {
-        return this.defensaExtra;
+    public getIdTipoArmadura(): number {
+        return this.idTipoArmadura;
     }
 
-    public getTipoArmadura(): TipoArmadura {
-        return this.tipoArmadura;
+    public getDefensa(): number {
+        return this.defensa;
     }
 
-    public setDefensaExtra(defensaExtra: number): void {
-        this.validarDefensaExtra(defensaExtra);
-        this.defensaExtra = defensaExtra;
+    public setIdTipoArmadura(idTipoArmadura: number): void {
+        this.idTipoArmadura = idTipoArmadura;
     }
 
-    private validarDefensaExtra(defensaExtra: number): void {
-        if (defensaExtra < 0) {
-            throw new Error("La defensa adicional de la armadura no puede ser negativa.");
+    public setDefensa(defensa: number): void {
+        this.validarDefensa(defensa);
+        this.defensa = defensa;
+    }
+
+    private validarDefensa(defensa: number): void {
+
+        if (
+            defensa < Armadura.DEFENSA_MINIMA ||
+            defensa > Armadura.DEFENSA_MAXIMA
+        ) {
+            throw new Error(
+                `Error: La defensa debe estar entre ${Armadura.DEFENSA_MINIMA} y ${Armadura.DEFENSA_MAXIMA}.`
+            );
         }
+
     }
 
 }

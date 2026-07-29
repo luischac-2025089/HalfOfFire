@@ -1,33 +1,39 @@
-import { RarezaItem } from "../enums/rarezaItem";
-
 export abstract class Item {
 
-    private static ultimoId: number = 0;
+    private static readonly VALOR_MINIMO: number = 0;
 
-    private readonly idItem: number;
+    private idItem: number | null;
+
     private nombre: string;
     private descripcion: string;
-    private rareza: RarezaItem;
+
+    private valorCompra: number;
     private valorVenta: number;
 
     constructor(
+        idItem: number | null,
         nombre: string,
         descripcion: string,
-        rareza: RarezaItem,
+        valorCompra: number,
         valorVenta: number
-    ) {
+    ){
+
         this.validarNombre(nombre);
         this.validarDescripcion(descripcion);
-        this.validarValorVenta(valorVenta);
+        this.validarValor(valorCompra);
+        this.validarValor(valorVenta);
 
-        this.idItem = ++Item.ultimoId;
+        this.idItem = idItem;
+
         this.nombre = nombre;
         this.descripcion = descripcion;
-        this.rareza = rareza;
+
+        this.valorCompra = valorCompra;
         this.valorVenta = valorVenta;
+
     }
 
-    public getIdItem(): number {
+    public getIdItem(): number | null {
         return this.idItem;
     }
 
@@ -39,12 +45,16 @@ export abstract class Item {
         return this.descripcion;
     }
 
-    public getRareza(): RarezaItem {
-        return this.rareza;
+    public getValorCompra(): number {
+        return this.valorCompra;
     }
 
     public getValorVenta(): number {
         return this.valorVenta;
+    }
+
+    public setIdItem(idItem: number): void {
+        this.idItem = idItem;
     }
 
     public setNombre(nombre: string): void {
@@ -57,29 +67,32 @@ export abstract class Item {
         this.descripcion = descripcion;
     }
 
+    public setValorCompra(valorCompra: number): void {
+        this.validarValor(valorCompra);
+        this.valorCompra = valorCompra;
+    }
+
     public setValorVenta(valorVenta: number): void {
-        this.validarValorVenta(valorVenta);
+        this.validarValor(valorVenta);
         this.valorVenta = valorVenta;
     }
 
     private validarNombre(nombre: string): void {
         if (nombre.trim().length === 0) {
-            throw new Error("El nombre del objeto no puede estar vacío.");
+            throw new Error("Error: El nombre no puede estar vacío.");
         }
     }
 
     private validarDescripcion(descripcion: string): void {
         if (descripcion.trim().length === 0) {
-            throw new Error("La descripción del objeto no puede estar vacía.");
+            throw new Error("Error: La descripción no puede estar vacía.");
         }
     }
 
-    private validarValorVenta(valorVenta: number): void {
-        if (valorVenta < 0) {
-            throw new Error("El valor de venta no puede ser negativo.");
+    private validarValor(valor: number): void {
+        if (valor < Item.VALOR_MINIMO) {
+            throw new Error("Error: El valor no puede ser negativo.");
         }
     }
-
-    public abstract aplicarEfecto(): void;
 
 }

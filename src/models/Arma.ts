@@ -1,50 +1,62 @@
 import { Item } from "./Item";
-import { RarezaItem } from "../enums/rarezaItem";
-import { TipoArma } from "../enums/tipoArma";
 
 export class Arma extends Item {
 
-    private ataqueExtra: number;
-    private tipoArma: TipoArma;
+    private static readonly ATAQUE_MINIMO: number = 0;
+
+    private idTipoArma: number;
+    private ataque: number;
 
     constructor(
+        idItem: number | null,
         nombre: string,
         descripcion: string,
-        rareza: RarezaItem,
+        valorCompra: number,
         valorVenta: number,
-        ataqueExtra: number,
-        tipoArma: TipoArma
+        idTipoArma: number,
+        ataque: number
     ) {
+
         super(
+            idItem,
             nombre,
             descripcion,
-            rareza,
+            valorCompra,
             valorVenta
         );
 
-        this.validarAtaqueExtra(ataqueExtra);
+        this.validarAtaque(ataque);
 
-        this.ataqueExtra = ataqueExtra;
-        this.tipoArma = tipoArma;
+        this.idTipoArma = idTipoArma;
+        this.ataque = ataque;
+
     }
 
-    public getAtaqueExtra(): number {
-        return this.ataqueExtra;
+    public getIdTipoArma(): number {
+        return this.idTipoArma;
     }
 
-    public getTipoArma(): TipoArma {
-        return this.tipoArma;
+    public getAtaque(): number {
+        return this.ataque;
     }
 
-    public setAtaqueExtra(ataqueExtra: number): void {
-        this.validarAtaqueExtra(ataqueExtra);
-        this.ataqueExtra = ataqueExtra;
+    public setIdTipoArma(idTipoArma: number): void {
+        this.idTipoArma = idTipoArma;
     }
 
-    private validarAtaqueExtra(ataqueExtra: number): void {
-        if (ataqueExtra < 0) {
-            throw new Error("El ataque adicional del arma no puede ser negativo.");
+    public setAtaque(ataque: number): void {
+        this.validarAtaque(ataque);
+        this.ataque = ataque;
+    }
+
+    private validarAtaque(ataque: number): void {
+
+        if (ataque < Arma.ATAQUE_MINIMO) {
+            throw new Error(
+                "Error: El ataque no puede ser negativo."
+            );
         }
+
     }
 
 }

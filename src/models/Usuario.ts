@@ -2,25 +2,29 @@ import { Personaje } from "./Personaje";
 
 export class Usuario {
 
-    private static ultimoId: number = 0;
+    private static readonly LONGITUD_MINIMA_CONTRASENA: number = 6;
 
-    private idUsuario: number;
+    private readonly idUsuario: number;
     private nombreUsuario: string;
     private correo: string;
-    private password: string;
-    private fechaRegistro: Date;
+    private contrasena: string;
     private personajes: Personaje[];
 
     constructor(
+        idUsuario: number,
         nombreUsuario: string,
         correo: string,
-        password: string
+        contrasena: string
     ) {
-        this.idUsuario = ++Usuario.ultimoId;
+
+        this.validarNombreUsuario(nombreUsuario);
+        this.validarCorreo(correo);
+        this.validarContrasena(contrasena);
+
+        this.idUsuario = idUsuario;
         this.nombreUsuario = nombreUsuario;
         this.correo = correo;
-        this.password = password;
-        this.fechaRegistro = new Date();
+        this.contrasena = contrasena;
         this.personajes = [];
     }
 
@@ -36,12 +40,8 @@ export class Usuario {
         return this.correo;
     }
 
-    public getPassword(): string {
-        return this.password;
-    }
-
-    public getFechaRegistro(): Date {
-        return this.fechaRegistro;
+    public getContrasena(): string {
+        return this.contrasena;
     }
 
     public getPersonajes(): Personaje[] {
@@ -49,41 +49,46 @@ export class Usuario {
     }
 
     public setNombreUsuario(nombreUsuario: string): void {
+        this.validarNombreUsuario(nombreUsuario);
         this.nombreUsuario = nombreUsuario;
     }
 
     public setCorreo(correo: string): void {
+        this.validarCorreo(correo);
         this.correo = correo;
     }
 
-    public setPassword(password: string): void {
-        this.password = password;
+    public setContrasena(contrasena: string): void {
+        this.validarContrasena(contrasena);
+        this.contrasena = contrasena;
     }
 
-    public agregarPersonaje(personaje: Personaje): void {
-        this.personajes.push(personaje);
+    public setPersonajes(personajes: Personaje[]): void {
+        this.personajes = personajes;
     }
 
-    public eliminarPersonaje(idPersonaje: number): boolean {
-        const indice = this.personajes.findIndex(
-            personaje => personaje.getIdPersonaje() === idPersonaje
-        );
+    private validarNombreUsuario(nombreUsuario: string): void {
+        if (nombreUsuario.trim().length === 0) {
+            throw new Error("Error: El nombre de usuario no puede estar vacío.");
+        }
+    }
 
-        if (indice === -1) {
-            return false;
+    private validarCorreo(correo: string): void {
+        if (correo.trim().length === 0) {
+            throw new Error("Error: El correo no puede estar vacío.");
         }
 
-        this.personajes.splice(indice, 1);
-        return true;
+        if (!correo.includes("@")) {
+            throw new Error("Error: El correo no es válido.");
+        }
     }
 
-    public buscarPersonaje(idPersonaje: number): Personaje | undefined {
-        return this.personajes.find(
-            personaje => personaje.getIdPersonaje() === idPersonaje
-        );
+    private validarContrasena(contrasena: string): void {
+        if (contrasena.length < Usuario.LONGITUD_MINIMA_CONTRASENA) {
+            throw new Error(
+                `Error: La contraseña debe tener al menos ${Usuario.LONGITUD_MINIMA_CONTRASENA} caracteres.`
+            );
+        }
     }
 
-    public listarPersonajes(): Personaje[] {
-        return [...this.personajes];
-    }
 }
